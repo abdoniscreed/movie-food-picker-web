@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <form method="post" action="/roll" class="form">
+      <div class="grid">
+        <div>
+          <label class="label" for="manual_movies">Movies (one per line)</label>
+          <textarea
+            class="textarea"
+            id="manual_movies"
+            name="manual_movies"
+            maxlength="2000"
+            placeholder="Interstellar&#10;The Dark Knight&#10;Inception"
+            rows="10"
+          >{{ manual_movies }}</textarea>
+        </div>
+
+        <div>
+          <label class="label" for="manual_foods">Foods (one per line)</label>
+          <textarea
+            class="textarea"
+            id="manual_foods"
+            name="manual_foods"
+            maxlength="2000"
+            placeholder="Burgers&#10;Sushi&#10;Pizza"
+            rows="10"
+          >{{ manual_foods }}</textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">🎲 Generate Combo</button>
+      </div>
+
+      {% if warnings and warnings|length > 0 %}
+        <div class="warnings">
+          <ul>
+            {% for w in warnings %}
+              <li>{{ w }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </form>
+  </section>
+
+  {% if movie_pick and food_pick %}
+    <section class="results">
+      <div class="result-card">
+        <h2>Tonight’s decision</h2>
+        <p class="big-choice">🎬 <strong>{{ movie_pick }}</strong> + 🍽️ <strong>{{ food_pick }}</strong></p>
+
+        <form method="post" action="/roll">
+          <input type="hidden" name="manual_movies" value="{{ manual_movies|e }}">
+          <input type="hidden" name="manual_foods" value="{{ manual_foods|e }}">
+          <button class="btn" type="submit">🔁 Roll again</button>
+        </form>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie + Food Picker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Movie + Food Picker</h1>
+          <p class="subtitle">Type your options. Roll a random combo. Live with it like a champion.</p>
+        </div>
+      </header>
+
+      {% block content %}{% endblock %}
+
+      <footer class="footer">
+        <p>Life is meant to be easy! Throw in some choices and let the program give you the outcome!</p>
+      </footer>
+    </div>
+  </body>
+</html>
